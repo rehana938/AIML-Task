@@ -1,0 +1,32 @@
+{
+  "selected_model": "LogisticRegression",
+  "dataset_rows": 1080,
+  "num_features": 45,
+  "num_conditions": 18,
+  "train_rows": 864,
+  "test_rows": 216,
+  "trained_at_utc": "2026-12-14T04:31:01.084393+00:00",
+  "candidate_comparison": {
+    "LogisticRegression": {
+      "cv_accuracy_mean": 0.9607,
+      "cv_f1_macro_mean": 0.9605,
+      "test_accuracy": 0.9444,
+      "test_f1_macro": 0.9443,
+      "test_top3_accuracy": 0.9954
+    },
+    "ComplementNB": {
+      "cv_accuracy_mean": 0.8692,
+      "cv_f1_macro_mean": 0.8496,
+      "test_accuracy": 0.8981,
+      "test_f1_macro": 0.8863,
+      "test_top3_accuracy": 0.9815
+    },
+    "RandomForest": {
+      "cv_accuracy_mean": 0.9363,
+      "cv_f1_macro_mean": 0.935,
+      "test_accuracy": 0.9213,
+      "test_f1_macro": 0.9188,
+      "test_top3_accuracy": 0.9907
+    }
+  }
+}
