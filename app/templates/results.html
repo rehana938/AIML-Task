@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthTrack AI — Prediction Results</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">H+</span>
+        <span>
+          <span class="brand-title">HealthTrack AI</span>
+          <span class="brand-subtitle">Smart Symptom Triage Assistant</span>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="/" class="nav-link">Symptom Input</a>
+        <a href="/results" class="nav-link active">
+          Results &amp; Saved
+          <span id="saved-nav-count" class="badge-count hidden">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="save-banner" class="alert alert-success hidden" role="status"></div>
+
+      <section id="no-active-result" class="card hidden">
+        <h2 class="card-title">No Active Symptom Assessment</h2>
+        <p class="card-subtitle">
+          Submit your symptoms on the symptom checker page to view predicted conditions, or open one
+          of your saved assessments below.
+        </p>
+        <a href="/" class="btn btn-primary">Enter Symptoms</a>
+      </section>
+
+      <div id="active-results-section" class="hidden">
+        <section class="card results-header-card">
+          <div>
+            <span class="hero-eyebrow">Assessment Summary</span>
+            <h1 style="margin: 4px 0 8px; font-size: 1.55rem;">Potential Health Conditions</h1>
+            <div style="font-size: 0.9rem; color: var(--text-muted);">
+              <span>Model: <strong id="result-model-name">—</strong></span>
+              <span id="result-context-meta"></span>
+            </div>
+            <div id="recognized-pills" class="pill-list" aria-label="Recognized symptoms"></div>
+            <p id="unrecognized-note" class="form-hint hidden" style="margin-top: 10px;"></p>
+          </div>
+
+          <div class="btn-row">
+            <button id="save-result-btn" type="button" class="btn btn-primary">
+              Save Results
+            </button>
+            <button id="download-txt-btn" type="button" class="btn btn-secondary">
+              Download Report (.txt)
+            </button>
+            <button id="download-json-btn" type="button" class="btn btn-secondary">
+              Export JSON
+            </button>
+            <a href="/" class="btn btn-secondary">New Check</a>
+          </div>
+        </section>
+
+        <section id="prediction-list" class="prediction-list" aria-label="Predicted health conditions"></section>
+      </div>
+
+      <section class="card" style="margin-top: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <h2 class="card-title">Saved Assessments</h2>
+            <p class="card-subtitle" style="margin-bottom: 0;">
+              Saved locally in your browser so you can review or share them with your healthcare provider.
+            </p>
+          </div>
+          <button id="clear-saved-btn" type="button" class="btn btn-danger-ghost hidden">
+            Clear All Saved
+          </button>
+        </div>
+
+        <div id="saved-list" style="margin-top: 16px;">
+          <p class="form-hint" style="margin: 0;">No saved assessments yet.</p>
+        </div>
+      </section>
+
+      <div class="disclaimer-box">
+        <strong>Medical Disclaimer:</strong> {{ disclaimer }}
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      HealthTrack AI &middot; Built for informational symptom exploration (Mock ML Dataset)
+    </div>
+  </footer>
+
+  <script src="/static/results.js"></script>
+</body>
+</html>
