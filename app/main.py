@@ -35,6 +35,7 @@ TEMPLATES_DIR = BASE_DIR / "templates"
 STATIC_DIR = BASE_DIR / "static"
 
 EMPTY_SYMPTOMS_MESSAGE = "Please enter at least one symptom"
+HTTP_422_STATUS = getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", 422)
 MEDICAL_DISCLAIMER = (
     "HealthTrack AI provides informational condition suggestions using a mock machine learning "
     "dataset. It is not a medical diagnosis. Always consult a qualified healthcare professional "
@@ -148,7 +149,7 @@ def create_app(
 
         if not cleaned_text and not cleaned_selected:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=HTTP_422_STATUS,
                 detail=EMPTY_SYMPTOMS_MESSAGE,
             )
 
@@ -163,7 +164,7 @@ def create_app(
             error_status = (
                 status.HTTP_503_SERVICE_UNAVAILABLE
                 if not active_predictor.is_loaded
-                else status.HTTP_422_UNPROCESSABLE_ENTITY
+                else HTTP_422_STATUS
             )
             raise HTTPException(
                 status_code=error_status,
